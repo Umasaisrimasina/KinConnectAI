@@ -66,12 +66,12 @@ fun MedicationListScreen(
             }
         }
 
+        Spacer(modifier = Modifier.height(16.dp))
         Button(
             onClick = onAddMedication,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(64.dp)
-                .padding(top = 16.dp)
         ) {
             Text(text = "+ Add Medication", style = MaterialTheme.typography.titleMedium)
         }

@@ -1,0 +1,32 @@
+{
+  "patientName": "Arthur",
+  "todayStatus": {
+    "wellnessScore": 85,
+    "mood": "Happy",
+    "medicationAdherence": "100%",
+    "routineCompletion": "80%"
+  },
+  "recentAlerts": [
+    {
+      "id": 1,
+      "time": "10:30 AM",
+      "type": "Information",
+      "message": "Arthur completed morning routine."
+    },
+    {
+      "id": 2,
+      "time": "08:15 AM",
+      "type": "Success",
+      "message": "Morning medication taken."
+    }
+  ],
+  "cognitiveTrends": [
+    { "day": "Mon", "score": 82 },
+    { "day": "Tue", "score": 84 },
+    { "day": "Wed", "score": 85 },
+    { "day": "Thu", "score": 81 },
+    { "day": "Fri", "score": 88 },
+    { "day": "Sat", "score": 86 },
+    { "day": "Sun", "score": 85 }
+  ]
+}

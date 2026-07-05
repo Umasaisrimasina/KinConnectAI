@@ -13,18 +13,24 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CompanionScreen(
     modifier: Modifier = Modifier,
@@ -32,28 +38,47 @@ fun CompanionScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
-    Column(modifier = modifier.fillMaxSize()) {
-        LazyColumn(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            items(uiState.messages, key = { it.id }) { message ->
-                MessageBubble(message)
-            }
-            if (uiState.isWaitingForReply) {
-                item { TypingIndicator() }
-            }
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        "AI Companion",
+                        style = MaterialTheme.typography.headlineLarge,
+                        fontWeight = FontWeight.Bold
+                    )
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            )
         }
+    ) { innerPadding ->
+        Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+            LazyColumn(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                items(uiState.messages, key = { it.id }) { message ->
+                    MessageBubble(message)
+                }
+                if (uiState.isWaitingForReply) {
+                    item { TypingIndicator() }
+                }
+            }
 
-        MessageInputBar(
-            text = uiState.inputText,
-            onTextChange = viewModel::onInputChange,
-            onSend = viewModel::sendMessage,
-            sendEnabled = uiState.inputText.isNotBlank() && !uiState.isWaitingForReply
-        )
+            MessageInputBar(
+                text = uiState.inputText,
+                onTextChange = viewModel::onInputChange,
+                onSend = viewModel::sendMessage,
+                sendEnabled = uiState.inputText.isNotBlank() && !uiState.isWaitingForReply
+            )
+        }
     }
 }
 
@@ -120,7 +145,7 @@ private fun MessageInputBar(
         Button(
             onClick = onSend,
             enabled = sendEnabled,
-            modifier = Modifier.size(56.dp),
+            modifier = Modifier.size(64.dp),
             contentPadding = PaddingValues(0.dp)
         ) {
             Text(text = "➤", style = MaterialTheme.typography.titleMedium)
