@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew assembleDebug)",
+      "Bash(export JAVA_HOME=\"/Applications/Android Studio.app/Contents/jbr/Contents/Home\")",
+      "WebFetch(domain:dl.google.com)",
+      "WebFetch(domain:repo1.maven.org)",
+      "WebFetch(domain:search.maven.org)",
+      "WebFetch(domain:github.com)",
+      "Bash(awk '{print $4}' /Users/uma/Documents/projects/KinConnectAI/app/build/intermediates/runtime_symbol_list/debug/processDebugResources/R.txt)"
+    ]
+  }
+}
